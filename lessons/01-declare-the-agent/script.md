@@ -52,7 +52,7 @@ Apply the Agent.
 
 ## Slide 5
 
-This is the part people skip, and it is the part that explains every red lab after this.
+People skip the Ready conditions. Those conditions explain every red lab after this.
 
 `kagent agent get my-first-agent` prints READY. UNKNOWN means the controller has not reconciled it yet. False, for the first minute, is normal: kagent builds a snapshot of the runtime before it reports Ready. If False is still there after a couple of minutes, stop polling and read conditions.
 
@@ -105,7 +105,7 @@ Then:
 kagent agent invoke --session "$SESSION_ID" --task "What did I just ask you?"
 ```
 
-The second reply has to mention the first question. That is the evidence that the Session kept the transcript. The wording of the arithmetic answer depends on the model. The follow-up is the check that does not.
+The second reply has to mention the first question. If it does, the Session kept the transcript. The wording of the arithmetic answer depends on the model, so use the follow-up as the check.
 
 The CLI talks to the controller at `localhost:8083`. If nothing is listening there, the CLI port-forwards `kagent-controller` for the length of the command and then closes it. kubectl has to be on the path, and the kubeconfig has to be this cluster.
 

@@ -4,7 +4,7 @@ About 25 minutes. Read-only, plus one invoke so the egress log has a line that w
 
 ## Slide 1
 
-Go back to the loop from lesson 0, and add the part that makes isolation non-optional.
+Go back to the loop from lesson 0. The agent runs a command the model chose, so isolation is required from the first Agent.
 
 The model proposes a step. The agent carries it out by running a command or calling a tool. The result goes back to the model. The thing executing that step is the Actor. A default install puts every Actor in its own sandbox. You did not enable this in lesson 1. `kagent install` created a pool with one `gvisor` entry, and the controller copied that class onto the ActorTemplate.
 

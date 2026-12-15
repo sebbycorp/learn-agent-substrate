@@ -82,7 +82,7 @@ SUSPENDED, `<none>`, no IP, VERSION higher than the first listing. NAME is uncha
 
 Then Session list again. READY, same id, same created time.
 
-Put the two outputs next to each other and be quiet for a moment. This is the slide from lesson 0, made visible: the conversation exists, and it is not holding the Pod.
+Put the two outputs next to each other and stop talking. The Session is still there. The Actor holds no Pod.
 
 ## Slide 5
 

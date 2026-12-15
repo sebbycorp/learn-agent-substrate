@@ -14,7 +14,7 @@ That process is an Actor. Agent Substrate placed it on a Worker. When the invoke
 
 ## Slide 2
 
-Open the Harness and read two fields. Have everyone run it, not just look at your screen.
+Open the Harness and read two fields. Have everyone run the command on their own machine.
 
 ```bash
 kubectl get harness my-first-harness -n kagent -o yaml
@@ -26,7 +26,7 @@ kubectl get harness my-first-harness -n kagent -o yaml
 
 Those two lines are the entire "where" as far as an author is concerned. You do not select a node. You do not name a Pod. The pool is a reference, and the bucket is a URL.
 
-If someone changed the bucket in lesson 1, their YAML will differ. That is the right outcome. The field is the lesson, not the example string.
+If someone changed the bucket in lesson 1, their YAML will differ. You want that. You are teaching the field. The example string is only the bucket from the bundled install.
 
 ## Slide 3
 
