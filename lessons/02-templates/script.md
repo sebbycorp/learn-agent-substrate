@@ -47,7 +47,7 @@ Four values, and only these, plus whatever `include` pulls in:
 
 `include` takes `"source/key"`. `source` is the ConfigMap name, or the alias if you set `dataSources[].alias`. `key` is the ConfigMap key. Every key of every listed ConfigMap is available. Two sources that would expose the same `source/key` path are a collision, and kagent rejects the revision. An alias exists so you can rename that path. The lookup is still by `name`.
 
-The template cannot read arbitrary Kubernetes objects. If the value is not in the table and not in `dataSources`, it is not available. That is a feature. A prompt render should not be a cluster read.
+The template cannot read arbitrary Kubernetes objects. If the value is not in the table and not in `dataSources`, it is not available, because a prompt render does not read the cluster.
 
 Open `example/agenttemplate.yaml` and `example/prompts.yaml` and read them before apply.
 
