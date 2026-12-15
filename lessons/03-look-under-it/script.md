@@ -1,6 +1,11 @@
 # Lesson 3 script: Look under it
 
-About 20 minutes. The agent from lesson 2 is Ready. You need one Session id. `BETA_SESSION_ID` is the natural one. Any Session you created against `my-first-agent` will do.
+About 20 minutes. The agent from lesson 2 is Ready. You need one Session id. Have the room export it before the Actor listing. `BETA_SESSION_ID` is the Session on the current revision. The same line still works if someone only has the alpha Session, or only the Session from lesson 1.
+
+```bash
+export LAB_SESSION_ID="${BETA_SESSION_ID:-${NEW_SESSION_ID:-$SESSION_ID}}"
+echo "$LAB_SESSION_ID"
+```
 
 This lesson is mostly looking. Resist the urge to change the pool. An operator provisions a WorkerPool before any Agent can compile. Editing `sandboxClasses` or the replica count is lesson 4's troubleshooting page, not this lab.
 
@@ -67,7 +72,7 @@ kubectl ate get actors --atespace kagent
 
 An atespace is the substrate's isolation boundary and the first half of an Actor's identity. It is global to Agent Substrate. It is not a Kubernetes namespace. The default install uses `kagent` for both the Kubernetes namespace and the atespace, which is why the flag and the `-n` flag look redundant and are not.
 
-Find the row whose name is `session-` plus the Session id. Between turns the state is `ACTOR_STATE_SUSPENDED`. `ATEOM POD` is `<none>`. There is no IP. `VERSION` is a counter on the Actor record. It goes up when the record changes. It is not the kagent revision digest.
+Find the row whose name is `session-$LAB_SESSION_ID`. Between turns the state is `ACTOR_STATE_SUSPENDED`. `ATEOM POD` is `<none>`. There is no IP. `VERSION` is a counter on the Actor record. It goes up when the record changes. It is not the kagent revision digest.
 
 The `TEMPLATE` column looks like `kagent/my-first-agent-<digest>`. That is the ActorTemplate the controller compiled. Agent Substrate rejects changes to an ActorTemplate after creation. When you edited the prompt in lesson 2, the controller created a new ActorTemplate for the new revision. Sessions started before that edit still name the old template. If you still have the lesson 1 Session and the beta Session, list Actors and compare the template column. Same agent name, different template suffix, if both Sessions still exist.
 

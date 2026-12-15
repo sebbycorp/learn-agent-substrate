@@ -1,8 +1,15 @@
 # Lab: watch one Actor suspend and resume
 
-Requires `kubectl-ate`, a Ready `my-first-agent`, and `BETA_SESSION_ID`.
+Requires `kubectl-ate` and a Ready `my-first-agent`.
 
-Open two terminals.
+Open two terminals. In each one:
+
+```bash
+export LAB_SESSION_ID="${BETA_SESSION_ID:-${NEW_SESSION_ID:-$SESSION_ID}}"
+echo "$LAB_SESSION_ID"
+```
+
+The echoed id must be non-empty, and it must be the same in both terminals. This prefers the Session on the current revision.
 
 ## While it is idle
 
@@ -13,14 +20,14 @@ kubectl ate get actors --atespace kagent
 kagent agent session list
 ```
 
-The Actor `session-$BETA_SESSION_ID` is `ACTOR_STATE_SUSPENDED`, with ATEOM POD `<none>`. The Session is READY. Write down VERSION.
+The Actor `session-$LAB_SESSION_ID` is `ACTOR_STATE_SUSPENDED`, with ATEOM POD `<none>`. The Session is READY. Write down VERSION.
 
 ## Catch it running
 
 Terminal B, a task long enough that you can refresh the list:
 
 ```bash
-kagent agent invoke --session "$BETA_SESSION_ID" --task "Count slowly to 5, one number per line, then stop."
+kagent agent invoke --session "$LAB_SESSION_ID" --task "Count slowly to 5, one number per line, then stop."
 ```
 
 Terminal A, immediately:

@@ -1,6 +1,11 @@
 # Lesson 5 script: Suspend and resume
 
-About 25 minutes. Two terminals. `kubectl-ate` from lesson 3. A Ready agent. A Session id in `BETA_SESSION_ID`.
+About 25 minutes. Two terminals. `kubectl-ate` from lesson 3. A Ready agent. The same `LAB_SESSION_ID` in both terminals. Export it in each shell before the first listing. `BETA_SESSION_ID` is preferred, then `NEW_SESSION_ID`, then `SESSION_ID`.
+
+```bash
+export LAB_SESSION_ID="${BETA_SESSION_ID:-${NEW_SESSION_ID:-$SESSION_ID}}"
+echo "$LAB_SESSION_ID"
+```
 
 The failure mode of this lab is timing. A short question comes back before the second terminal refreshes, and the room concludes suspend "didn't happen" because they only ever saw the idle state. Warn them before the first invoke.
 
@@ -35,7 +40,7 @@ The transcript is stored with the Session, server-side, and it is append-only. S
 Resume has no CLI verb.
 
 ```bash
-kagent agent invoke --session "$BETA_SESSION_ID" --task "Summarize this conversation so far."
+kagent agent invoke --session "$LAB_SESSION_ID" --task "Summarize this conversation so far."
 ```
 
 The controller passes the message to Agent Substrate. Substrate restores the Actor from its most recent snapshot onto a Worker with a free slot, then delivers the message. The caller does not say which Worker. The router resolves the Worker on each request, which is why the address from lesson 4 stays stable when the Actor moves.
@@ -52,12 +57,12 @@ Terminal A, before the invoke:
 kubectl ate get actors --atespace kagent
 ```
 
-Find `session-$BETA_SESSION_ID`. STATE is `ACTOR_STATE_SUSPENDED`. ATEOM POD is `<none>`. Note VERSION and AGE.
+Find `session-$LAB_SESSION_ID`. STATE is `ACTOR_STATE_SUSPENDED`. ATEOM POD is `<none>`. Note VERSION and AGE.
 
 Terminal B:
 
 ```bash
-kagent agent invoke --session "$BETA_SESSION_ID" --task "Count slowly to 5, one number per line, then stop."
+kagent agent invoke --session "$LAB_SESSION_ID" --task "Count slowly to 5, one number per line, then stop."
 ```
 
 The long task is deliberate. "What is 2+2?" often finishes before anyone's second listing. If your model still returns instantly, send a harder task, or have a neighbor start the listing the moment you press enter.

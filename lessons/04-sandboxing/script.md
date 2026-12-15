@@ -1,6 +1,13 @@
 # Lesson 4 script: Sandboxing
 
-About 25 minutes. Read-only, plus one invoke so the egress log has a line that was allowed. Do not helm-upgrade the pool onto micro-VMs in class. That needs nodes with the virtualization devices, a `microvm` SandboxConfig, and a matching Worker image. The troubleshooting page is the procedure, for later, on a cluster that has those nodes.
+About 25 minutes. Read-only, plus one invoke so the egress log has a line that was allowed. Use the same `LAB_SESSION_ID` as lesson 3. In a new shell:
+
+```bash
+export LAB_SESSION_ID="${BETA_SESSION_ID:-${NEW_SESSION_ID:-$SESSION_ID}}"
+echo "$LAB_SESSION_ID"
+```
+
+Do not helm-upgrade the pool onto micro-VMs in class. That needs nodes with the virtualization devices, a `microvm` SandboxConfig, and a matching Worker image. The troubleshooting page is the procedure, for later, on a cluster that has those nodes.
 
 ## Slide 1
 
@@ -90,7 +97,7 @@ Find `EgressPoliciesApplied`. On this lab's Agent you have not selected an extra
 Send one more message so the gateway has an allowed request to show.
 
 ```bash
-kagent agent invoke --session "$BETA_SESSION_ID" --task "What is the course token?"
+kagent agent invoke --session "$LAB_SESSION_ID" --task "What is the course token?"
 ```
 
 Then:
