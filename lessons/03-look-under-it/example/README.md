@@ -1,6 +1,13 @@
 # Lab: point at the pool, the snapshot, and the Actor
 
-Requires a Ready `my-first-agent` and a Session id in `BETA_SESSION_ID` or `SESSION_ID`.
+Requires a Ready `my-first-agent` and a Session from lesson 1 or 2.
+
+```bash
+export LAB_SESSION_ID="${BETA_SESSION_ID:-${NEW_SESSION_ID:-$SESSION_ID}}"
+echo "$LAB_SESSION_ID"
+```
+
+The echoed id must be non-empty. `BETA_SESSION_ID` is the Session on the current revision. If you stopped before the beta template, this uses the alpha Session, then the Session from lesson 1.
 
 ## Read the where off the Harness
 
@@ -44,7 +51,7 @@ If you cannot write to `/usr/local/bin`, leave the binary on your `PATH` another
 kubectl ate get actors --atespace kagent
 ```
 
-Look for `session-$BETA_SESSION_ID` or `session-$SESSION_ID`.
+Look for `session-$LAB_SESSION_ID`.
 
 Between turns, STATE is `ACTOR_STATE_SUSPENDED` and ATEOM POD is `<none>`. TEMPLATE starts with `kagent/my-first-agent-`.
 

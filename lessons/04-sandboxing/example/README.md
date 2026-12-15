@@ -1,6 +1,13 @@
 # Lab: read the sandbox you are already running
 
-Requires lesson 3: `kubectl-ate` works, `my-first-agent` is Ready, and a Session id is exported. Use `BETA_SESSION_ID` if you have it.
+Requires lesson 3: `kubectl-ate` works, `my-first-agent` is Ready, and a Session id is exported. In a new shell:
+
+```bash
+export LAB_SESSION_ID="${BETA_SESSION_ID:-${NEW_SESSION_ID:-$SESSION_ID}}"
+echo "$LAB_SESSION_ID"
+```
+
+The echoed id must be non-empty. This prefers the Session on the current revision.
 
 You are not changing the pool.
 
@@ -31,7 +38,7 @@ Resolved should be true for `gvisor`.
 ## An allowed call, then the gateway log
 
 ```bash
-kagent agent invoke --session "$BETA_SESSION_ID" --task "What is the course token?"
+kagent agent invoke --session "$LAB_SESSION_ID" --task "What is the course token?"
 kubectl logs -n ate-system deploy/atenet-egress -c agentgateway --tail=100
 ```
 
